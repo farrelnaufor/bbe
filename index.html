@@ -339,7 +339,7 @@ SONGS.forEach((s,i)=>{
   const [c1,c2]=s.color.split(',');
   el.innerHTML=`<div class="cover" style="background:linear-gradient(135deg,${c1},${c2})">♥</div>
   <div class="meta"><b>${s.title}</b><small>${s.artist} · ${s.part}</small><div class="bar"><i></i></div></div>
-  <div class="ctl"><button aria-label="Sebelumnya">⏮</button><button class="pp" aria-label="Putar">▶</button><button aria-label="Berikutnya">⏭</button></div>`;
+  <div class="ctl"><button aria-label="Sebelumnya"></button><button class="pp" aria-label="Putar">▶</button><button aria-label="Berikutnya"></button></div>`;
   const [pv,pp,nx]=el.querySelectorAll('button');
   pp.onclick=()=>toggle(i);pv.onclick=()=>play((i+SONGS.length-1)%SONGS.length);nx.onclick=()=>play((i+1)%SONGS.length);
   list.appendChild(el)});
@@ -348,7 +348,7 @@ function syncUI(idx,on){
   cards.forEach((c,k)=>{
     const active=k===idx&&on;
     c.classList.toggle('on',active);
-    c.querySelector('.pp').textContent=active?'❚❚':'▶';
+    c.querySelector('.pp').textContent=active?'❚❚':'';
     if(k!==idx)gsap.set(c.querySelector('.bar i'),{width:0});
   });
 }
