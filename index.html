@@ -133,7 +133,7 @@ section{height:100vh;height:100dvh;scroll-snap-align:start;position:relative;ove
 .hslice{position:absolute;inset:0;background:url("dekor/jantung.png") center/100% 100% no-repeat;filter:drop-shadow(0 10px 20px #0008);will-change:transform,opacity}
 .slash{position:absolute;left:-12%;width:124%;height:3px;background:linear-gradient(90deg,transparent,#fff4f1,#e8899b,transparent);box-shadow:0 0 14px #fff;pointer-events:none;opacity:0;z-index:5}
 .hburst{position:absolute;left:50%;top:50%;pointer-events:none;color:var(--rose);font-size:1.3rem;z-index:6}
-#ganggu-box{position:absolute;z-index:8;right:clamp(4px,1.5vw,18px);bottom:0;display:none;flex-direction:column;align-items:flex-end;pointer-events:none}
+#ganggu-box{position:fixed;z-index:110;right:clamp(6px,2vw,20px);bottom:env(safe-area-inset-bottom,0px);display:none;flex-direction:column;align-items:flex-end;pointer-events:none}
 #ganggu-box.on{display:flex}
 .bubble{position:relative;width:124px;aspect-ratio:490/357;display:flex;align-items:center;justify-content:center;text-align:center;padding:12% 13% 24% 13%;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:.8rem;line-height:1.15;color:#3d1610;filter:drop-shadow(0 4px 10px #0006);pointer-events:none}
 .bubble::before{content:"";position:absolute;inset:0;background:url("dekor/bubble.png") center/100% 100% no-repeat;z-index:-1}
@@ -183,10 +183,11 @@ section{height:100vh;height:100dvh;scroll-snap-align:start;position:relative;ove
 
 <section id="s5"><div class="end-wrap"><div id="cake-box"><div class="cake-stage" id="cake-stage"><img class="cake-img" src="dekor/kue.png" alt="Kue ulang tahun"><div class="flame f1"></div><div class="flame f2"></div><div class="flame f3"></div><div class="smoke sm1"></div><div class="smoke sm2"></div><div class="smoke sm3"></div></div><p id="cake-hint">make a wish dulu… lalu goyangin HP buat matiin lilinnya</p><button id="motion-btn" type="button">aktifkan sensor goyang</button></div><h2 id="end-txt">Thank you so much for existing in my life.<br>I love you so much.</h2></div></section>
 
-<section id="s6"><h2 id="htitle">What’s inside my heart?</h2><p class="hand" id="hhint">tap jantungnya buat lihat isinya… (0/6)</p><div class="heart-stage" id="hstage"><div class="supris-wrap"><img class="supris-img" src="foto/supris.webp" alt=""></div><div class="heart-slices" id="hslices"></div><div class="slash" id="hslash"></div></div><div id="ganggu-box"><div class="bubble ganggu-say"><span>hehe hbd sayang</span></div><img class="ganggu-img" src="foto/ganggu.webp" alt=""></div></section>
+<section id="s6"><h2 id="htitle">What’s inside my heart?</h2><p class="hand" id="hhint">tap jantungnya buat lihat isinya… (0/6)</p><div class="heart-stage" id="hstage"><div class="supris-wrap"><img class="supris-img" src="foto/supris.webp" alt=""></div><div class="heart-slices" id="hslices"></div><div class="slash" id="hslash"></div></div></section>
 
 <section id="s4"><h2>Songs that describe you</h2><div class="songs-wrap"><div class="songs" id="songs"></div></div><div id="smsg" class="hand" style="margin-top:10px;font-size:.95rem;opacity:.85;min-height:1.2em;text-align:center"></div></section>
 </main>
+<div id="ganggu-box"><div class="bubble ganggu-say"><span>hehe hbd sayang</span></div><img class="ganggu-img" src="foto/ganggu.webp" alt=""></div>
 <div id="kupu" role="button" aria-label="Kupu-kupu"><div class="bubble kupu-say"><span>diem dlu</span></div><img class="kupu-img" src="dekor/kupu.png" alt=""></div>
 <div aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:200px;height:200px;opacity:0;pointer-events:none"><div id="ytb"></div><div id="ytp"></div></div>
 <div id="pop" role="dialog" aria-modal="true"><div class="pop-card"><button class="pop-x" aria-label="Tutup">×</button><img class="pop-img" alt=""><div class="pop-title"></div><div class="pop-cp"></div></div></div>
@@ -713,19 +714,15 @@ function revealGanggu(){
 kupu.onpointerdown=e=>{
   if(!kupuOn)return;
   e.preventDefault();e.stopPropagation();
-  const s6Top=$('#s6').getBoundingClientRect().top;
-  const nearHeart=onHeartSlide||(s6Top>=0&&s6Top<innerHeight*.5);
-  const atFinal=onLastSlide||$('#s4').getBoundingClientRect().top<innerHeight*.5;
-  if(!nearHeart&&!atFinal){showKupuBubble(kupuLines[kupuLineIdx++%kupuLines.length]);return}
+  clearTimeout(holdT);
   holdDone=false;
   holdT=setTimeout(()=>{
     holdDone=true;
-    if(!nearHeart)$('#s6').scrollIntoView({behavior:'smooth'});
     revealGanggu();
   },550);
   const cancel=()=>{
     clearTimeout(holdT);
-    if(!holdDone)showKupuBubble('tahan bentar!');
+    if(!holdDone)showKupuBubble(kupuLines[kupuLineIdx++%kupuLines.length]);
   };
   addEventListener('pointerup',cancel,{once:true});
   addEventListener('pointercancel',cancel,{once:true});
